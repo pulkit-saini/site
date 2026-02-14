@@ -1,6 +1,6 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-const HER_NAME = "Her Name";
+const HER_NAME = "Wifey";
 const YOUR_NAME = "Sandeep";
 
 const ICONS = {
@@ -92,6 +92,7 @@ function App() {
   const lastMoveTs = useRef(0);
   const lastTrailTs = useRef(0);
   const successAudioRef = useRef(null);
+  const bgMusicRef = useRef(null);
 
   const sparkles = useMemo(
     () =>
@@ -245,6 +246,12 @@ function App() {
   const onYes = useCallback(() => {
     setShowDestinyPopup(false);
     
+    // Stop background music
+    if (bgMusicRef.current) {
+      bgMusicRef.current.pause();
+      bgMusicRef.current.currentTime = 0;
+    }
+    
     // Play success song
     if (!successAudioRef.current) {
       successAudioRef.current = new Audio('/ReelAudio-60311.mp3');
@@ -262,6 +269,14 @@ function App() {
       return;
     }
 
+    // Start background music on first user interaction
+    if (!bgMusicRef.current) {
+      bgMusicRef.current = new Audio('/background-music.mp3');
+      bgMusicRef.current.volume = 0.4;
+      bgMusicRef.current.loop = true;
+      bgMusicRef.current.play().catch(err => console.log('Background music play failed:', err));
+    }
+
     setGiftStarted(true);
     schedule(() => setGiftUnwrapped(true), 450);
     schedule(() => setGiftOpened(true), 1000);
@@ -273,9 +288,9 @@ function App() {
   // Locked Heart Scene Functions
   const spawnLockedHeart = useCallback(() => {
     const messages = [
-      `You are special 💫`,
-      `You make me smile 😊`,
-      `You are my peace 🌙`,
+      `You are special ??`,
+      `You make me smile ??`,
+      `You are my peace ??`,
     ];
 
     const newHeart = {
@@ -350,13 +365,17 @@ function App() {
       timerIds.current.forEach((id) => clearTimeout(id));
       timerIds.current = [];
       
-      // Cleanup success audio
+      // Cleanup audios
+      if (bgMusicRef.current) {
+        bgMusicRef.current.pause();
+        bgMusicRef.current = null;
+      }
       if (successAudioRef.current) {
         successAudioRef.current.pause();
         successAudioRef.current = null;
       }
     };
-  }, [clearMusic, schedule]);
+  }, [schedule]);
 
   useEffect(() => {
     if (screen === "locked-heart" && lockedHearts.length === 0 && heartsClicked < 3) {
@@ -367,10 +386,10 @@ function App() {
   useEffect(() => {
     if (screen === "memory-sparks") {
       const memories = [
-        `The day I met you… something changed ❤️`,
-        `Your smile became my favorite place 😊`,
-        `You turned ordinary days into magic ✨`,
-        `And today… I want to ask you something…`,
+        `The day I met you� something changed ??`,
+        `Your smile became my favorite place ??`,
+        `You turned ordinary days into magic ?`,
+        `And today� I want to ask you something�`,
       ];
 
       memories.forEach((_, index) => {
@@ -544,11 +563,11 @@ function App() {
           <section className="locked-heart-screen">
             <div className={`main-heart ${heartUnlocked ? "unlocked" : ""}`}>
               <span className="heart-icon">{ICONS.sparklingHeart}</span>
-              <span className="lock-icon">{heartUnlocked ? "🔓" : "🔒"}</span>
+              <span className="lock-icon">{heartUnlocked ? "??" : "??"}</span>
             </div>
 
-            <h1>{heartUnlocked ? `Heart Unlocked! ❤️` : `My heart is locked... 🔒`}</h1>
-            <p>{heartUnlocked ? `You have the key...` : `But only YOU can open it ❤️`}</p>
+            <h1>{heartUnlocked ? `Heart Unlocked! ??` : `My heart is locked... ??`}</h1>
+            <p>{heartUnlocked ? `You have the key...` : `But only YOU can open it ??`}</p>
             
             {!heartUnlocked && (
               <p className="heart-hint">Click the floating hearts ({heartsClicked}/3)</p>
@@ -582,10 +601,10 @@ function App() {
           <section className="memory-sparks-screen">
             <div className="spark-container">
               {[
-                `The day I met you… something changed ❤️`,
-                `Your smile became my favorite place 😊`,
-                `You turned ordinary days into magic ✨`,
-                `And today… I want to ask you something…`,
+                `The day I met you� something changed ??`,
+                `Your smile became my favorite place ??`,
+                `You turned ordinary days into magic ?`,
+                `And today� I want to ask you something�`,
               ].map((text, index) => (
                 <p
                   key={index}
@@ -603,7 +622,7 @@ function App() {
           <section className="mini-game-screen">
             {!gameSuccess ? (
               <>
-                <h1>Catch LOVE ❤️</h1>
+                <h1>Catch LOVE ??</h1>
                 <p>Click on the word LOVE</p>
 
                 <div className="word-arena">
@@ -629,8 +648,8 @@ function App() {
                     </span>
                   ))}
                 </div>
-                <h1>Good choice... ❤️</h1>
-                <p>Always choose LOVE 💘</p>
+                <h1>Good choice... ??</h1>
+                <p>Always choose LOVE ??</p>
               </div>
             )}
           </section>
@@ -638,8 +657,8 @@ function App() {
 
         {screen === "proposal" && (
           <section className="proposal-screen" onMouseMove={onArenaMouseMove}>
-            <h1>{`Hey ${HER_NAME} ❤️`}</h1>
-            <p className="proposal-intro">I tried to hide it… but my heart says it loud…</p>
+            <h1>{`Hey ${HER_NAME} ??`}</h1>
+            <p className="proposal-intro">I tried to hide it� but my heart says it loud�</p>
             <h2>{`Will you be my Valentine? ${ICONS.rose}`}</h2>
 
             <div className="proposal-arena" ref={arenaRef}>
@@ -721,20 +740,12 @@ function App() {
 
             <section className="letter-section">
               <h3>My Love ❤️,</h3>
-              <p>
-                There are so many things I feel for you, yet words always seem smaller than what lives inside my heart. Still, today, I want to try… because you deserve to know just how deeply you matter to me.</p>
-
-              <p>
-                You are not just a person in my life — you are a feeling, a warmth, a quiet peace I never knew I needed until you came into my world. Somewhere between your smile, your voice, and your presence, you became my comfort, my happiness, and my safe place. When life feels heavy, the thought of you makes everything softer. When I feel lost, your love feels like home.</p>
-
-              <p>
-                You matter to me in ways I cannot measure. Your happiness affects my heart, your pain touches my soul, and your presence brightens even my darkest days. You are not replaceable, not temporary, not ordinary — you are precious to me. Truly, deeply, endlessly precious.
-              </p>
-              <p>I love the way you exist — your smile, your heart, your little things, even your imperfections. To me, you are beautiful in the most real and human way. You don’t have to be perfect for me… because my heart already chose you, just the way you are.</p>
-              <p>If there is one promise I want to make, it is this: I will always value you, respect you, and care for you with honesty and sincerity. Not just in beautiful moments, but in ordinary days, in silence, in distance, and in time. Because what I feel for you is not just a moment — it is something my heart wants to keep.</p>
-              <p>You are special to me. More than words, more than reasons, more than explanations.</p>
-              <p>And no matter what happens, a part of my heart will always whisper your name with love.</p>
-              
+              <p>Sometimes I sit quietly and think about my life… and I realize there is a clear line — the life before you, and the life after you. Because when you came into my world, everything changed in the most beautiful way.</p>
+              <p>Before you, life was just moving… normal, routine, incomplete. But then you arrived, and suddenly my days had warmth, my nights had peace, and my heart had a home. You didn't just become a part of my life — you transformed it. You filled empty spaces I didn't even know existed. You brought laughter where there was silence, comfort where there was restlessness, and love where there was ordinary living.</p>
+              <p>You are not just my wife… you are my safe place, my partner, my happiness, my calm in chaos, and the most beautiful blessing life has given me. The way you care, the way you understand, the way you stand beside me — it makes me feel stronger, loved, and complete.</p>
+              <p>I love our little moments — our talks, our smiles, even our silly things. With you, even simple days feel special. You made love feel real, pure, and gentle. And no matter how much time passes, my heart still chooses you, again and again, every single day.</p>
+              <p>Thank you for coming into my life and changing it with your love, your warmth, and your presence. I may not always say it perfectly, but please know this — you matter to me more than words can ever explain.</p>
+              <p>I love you — not just for today, but for every tomorrow we will share together.</p>
               <p className="letter-signoff">{`Forever Yours,`}<br />{`${YOUR_NAME} ${ICONS.redHeart}`}</p>
             </section>
           </section>
@@ -760,3 +771,4 @@ function App() {
 }
 
 export default App;
+

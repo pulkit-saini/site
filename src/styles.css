@@ -10,6 +10,7 @@
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -18,6 +19,8 @@ body,
   margin: 0;
   min-height: 100%;
   width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -25,10 +28,14 @@ body {
   background: #120712;
   color: var(--ink);
   overflow-x: hidden;
+  touch-action: manipulation;
 }
 
 button {
   font: inherit;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .app-shell {
@@ -171,6 +178,11 @@ button {
   background: none;
   cursor: pointer;
   margin-top: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.gift-box:active {
+  transform: scale(0.95);
 }
 
 .gift-box.is-opening {
@@ -646,6 +658,13 @@ button {
   cursor: pointer;
   font-weight: 700;
   color: #fff;
+  transition: transform 0.2s ease;
+}
+
+.yes-btn:active,
+.no-btn:active,
+.destiny-popup button:active {
+  transform: scale(0.95);
 }
 
 .yes-btn {
@@ -658,6 +677,10 @@ button {
     0 0 0 0 rgba(255, 105, 165, 0.4),
     0 15px 35px rgba(255, 64, 130, 0.35);
   animation: yesPulse 1.6s ease-in-out infinite;
+}
+
+.yes-btn:active {
+  transform: translateY(-50%) scale(0.95);
 }
 
 @keyframes yesPulse {
@@ -914,6 +937,7 @@ button {
   }
 }
 
+/* ===== TABLET & MOBILE RESPONSIVENESS ===== */
 @media (max-width: 760px) {
   .app-shell {
     padding: 0.75rem;
@@ -932,24 +956,186 @@ button {
     font-size: 0.86rem;
   }
 
+  .gift-box {
+    width: min(220px, 75vw);
+  }
+
   .proposal-arena {
-    min-height: 250px;
+    min-height: 280px;
+    padding: 1rem;
   }
 
   .yes-btn {
-    left: 6%;
-    padding: 0.75rem 1rem;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    padding: 0.9rem 1.4rem;
+    font-size: 1.1rem;
   }
 
   .no-btn {
-    max-width: 52vw;
-    font-size: 0.9rem;
-    padding: 0.7rem 0.9rem;
+    left: 50%;
+    top: 65%;
+    transform: translate(-50%, -50%);
+    max-width: 70vw;
+    font-size: 1rem;
+    padding: 0.8rem 1.2rem;
   }
 
   .memory-section,
   .letter-section {
-    padding: 0.9rem;
+    padding: 1rem;
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .letter-section p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .clickable-heart {
+    font-size: 2.8rem;
+  }
+
+  .message-popup {
+    font-size: 0.95rem;
+    padding: 0.8rem 1.2rem;
+    white-space: normal;
+    max-width: 80vw;
+    text-align: center;
+  }
+
+  .spark-line {
+    font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+    padding: 0 1rem;
+  }
+
+  .word-arena {
+    height: 300px;
+  }
+
+  .game-word {
+    font-size: 1.3rem;
+    padding: 0.7rem 1.3rem;
+  }
+
+  .destiny-popup {
+    width: min(85vw, 360px);
+    padding: 1.2rem;
+  }
+
+  .destiny-popup p {
+    font-size: 1rem;
+  }
+}
+
+/* ===== SMALL MOBILE DEVICES ===== */
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 0.5rem;
+  }
+
+  .scene {
+    min-height: calc(100vh - 1rem);
+    padding: 0.7rem;
+    border-radius: 1rem;
+  }
+
+  .loading-screen h1,
+  .gift-screen h1,
+  .proposal-screen h1,
+  .success-screen h1 {
+    font-size: clamp(1.6rem, 8vw, 2.5rem);
+  }
+
+  .gift-screen p,
+  .proposal-screen h2,
+  .success-screen h2 {
+    font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+  }
+
+  .gift-box {
+    width: min(200px, 80vw);
+    margin-top: 0.8rem;
+  }
+
+  .loader-heart {
+    font-size: 3rem;
+  }
+
+  .proposal-arena {
+    min-height: 240px;
+    padding: 0.8rem;
+    border-radius: 1rem;
+  }
+
+  .yes-btn {
+    padding: 0.85rem 1.3rem;
+    font-size: 1rem;
+    top: 35%;
+  }
+
+  .no-btn {
+    max-width: 75vw;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.1rem;
+    top: 60%;
+  }
+
+  .no-counter {
+    font-size: 0.85rem;
+    margin-top: 0.7rem;
+  }
+
+  .destiny-popup {
+    width: min(90vw, 340px);
+    padding: 1rem;
+  }
+
+  .destiny-popup p {
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .destiny-popup button {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .memory-section,
+  .letter-section {
+    padding: 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .memory-section h3,
+  .letter-section h3 {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    margin-bottom: 0.8rem;
+  }
+
+  .memory-grid {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .memory-card {
+    padding: 0.7rem;
+  }
+
+  .memory-card p {
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+  }
+
+  .letter-section p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    margin-bottom: 0.7rem;
   }
 
   .clickable-heart {
@@ -957,20 +1143,52 @@ button {
   }
 
   .message-popup {
-    font-size: 0.95rem;
-    padding: 0.8rem 1.2rem;
+    font-size: 0.85rem;
+    padding: 0.7rem 1rem;
+    max-width: 85vw;
   }
 
   .spark-line {
-    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-size: clamp(1rem, 5vw, 1.4rem);
+    padding: 0 0.5rem;
+  }
+
+  .spark-container {
+    padding: 1rem 0.5rem;
   }
 
   .word-arena {
-    height: 280px;
+    height: 260px;
   }
 
   .game-word {
-    font-size: 1.2rem;
-    padding: 0.6rem 1.2rem;
+    font-size: 1.1rem;
+    padding: 0.6rem 1.1rem;
+  }
+
+  .game-instructions {
+    font-size: 0.85rem;
+    padding: 0 0.5rem;
+  }
+}
+
+/* ===== LANDSCAPE MODE FIXES ===== */
+@media (max-height: 600px) and (orientation: landscape) {
+  .scene {
+    min-height: auto;
+    padding: 0.8rem;
+  }
+
+  .proposal-arena {
+    min-height: 200px;
+  }
+
+  .word-arena {
+    height: 220px;
+  }
+
+  .memory-section,
+  .letter-section {
+    margin-top: 1rem;
   }
 }
